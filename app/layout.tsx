@@ -21,7 +21,7 @@ export const metadata: Metadata = {
     title: 'LHFP - Long Haired Freaky People Consulting',
     description:
       'Digital consulting for mission-driven businesses. We read the water before we cast.',
-    url: 'https://lhfp.consulting',
+    url: 'https://www.longhairedfreakypeople.com',
     siteName: 'LHFP Consulting',
     locale: 'en_US',
     type: 'website',
