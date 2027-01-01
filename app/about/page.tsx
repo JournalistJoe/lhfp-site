@@ -51,7 +51,7 @@ export default function AboutPage() {
             About LHFP
           </h1>
           <p className="text-secondary mx-auto max-w-3xl text-xl md:text-2xl">
-            Long Haired Freaky People apply for within
+            Long Haired Freaky People: apply within
           </p>
         </div>
       </section>

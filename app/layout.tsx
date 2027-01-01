@@ -21,7 +21,7 @@ export const metadata: Metadata = {
     title: 'LHFP - Long Haired Freaky People Consulting',
     description:
       'Digital consulting for mission-driven businesses. We read the water before we cast.',
-    url: 'https://lhfp.consulting',
+    url: 'https://www.longhairedfreakypeople.com',
     siteName: 'LHFP Consulting',
     locale: 'en_US',
     type: 'website',
@@ -34,25 +34,9 @@ export default function RootLayout({
   children: React.ReactNode
 }>) {
   return (
-    <html lang="en" suppressHydrationWarning>
-      <head>
-        <script
-          dangerouslySetInnerHTML={{
-            __html: `
-              (function() {
-                const savedTheme = localStorage.getItem('theme');
-                const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-                
-                if (savedTheme === 'light' || (!savedTheme && !prefersDark)) {
-                  document.documentElement.classList.remove('dark');
-                } else {
-                  document.documentElement.classList.add('dark');
-                }
-              })();
-            `,
-          }}
-        />
-      </head>
+    // Stopgap: the light version hides headings, the phone menu button and
+    // prices, so everyone gets the dark version until the site is redrawn.
+    <html lang="en" className="dark">
       <body className="flex min-h-screen flex-col antialiased">
         <DeveloperEasterEggs />
         <Navigation />

@@ -1,6 +1,10 @@
 @import 'tailwindcss';
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Crimson+Pro:wght@400;600&display=swap');
 
+/* Dark follows the class on <html>, not the device's setting. Without this
+   the two disagreed, and light devices got dark backgrounds with dark text. */
+@custom-variant dark (&:where(.dark, .dark *));
+
 @theme {
   /* Core colors */
   --color-deep-water: #0a1628;

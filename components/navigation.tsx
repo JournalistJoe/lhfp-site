@@ -5,7 +5,7 @@ import Image from 'next/image'
 import { usePathname } from 'next/navigation'
 import { useState, useEffect } from 'react'
 import { cn } from '@/lib/utils'
-import { Sun, Moon, List, X } from '@phosphor-icons/react'
+import { List, X } from '@phosphor-icons/react'
 
 const navItems = [
   { href: '/', label: 'Home' },
@@ -20,36 +20,6 @@ const navItems = [
 export function Navigation() {
   const pathname = usePathname()
   const [isMenuOpen, setIsMenuOpen] = useState(false)
-  const [isDarkMode, setIsDarkMode] = useState(true)
-
-  useEffect(() => {
-    // Check for saved theme preference or default to dark mode
-    const savedTheme = localStorage.getItem('theme')
-    const prefersDark = window.matchMedia(
-      '(prefers-color-scheme: dark)'
-    ).matches
-
-    if (savedTheme === 'light' || (!savedTheme && !prefersDark)) {
-      setIsDarkMode(false)
-      document.documentElement.classList.remove('dark')
-    } else {
-      setIsDarkMode(true)
-      document.documentElement.classList.add('dark')
-    }
-  }, [])
-
-  const toggleDarkMode = () => {
-    const newMode = !isDarkMode
-    setIsDarkMode(newMode)
-
-    if (newMode) {
-      document.documentElement.classList.add('dark')
-      localStorage.setItem('theme', 'dark')
-    } else {
-      document.documentElement.classList.remove('dark')
-      localStorage.setItem('theme', 'light')
-    }
-  }
 
   const toggleMenu = () => {
     setIsMenuOpen(!isMenuOpen)
@@ -90,35 +60,9 @@ export function Navigation() {
                 {item.label}
               </Link>
             ))}
-
-            {/* Dark Mode Toggle */}
-            <button
-              onClick={toggleDarkMode}
-              className="bg-light-border/30 dark:bg-stream-blue/20 hover:bg-light-border/50 dark:hover:bg-stream-blue/30 ml-4 rounded-lg p-2 transition-all hover:scale-105"
-              aria-label="Toggle dark mode"
-            >
-              {isDarkMode ? (
-                <Sun size={20} weight="bold" className="text-fly-orange" />
-              ) : (
-                <Moon size={20} weight="bold" className="text-stream-blue" />
-              )}
-            </button>
           </div>
 
           <div className="flex items-center space-x-4 md:hidden">
-            {/* Mobile Dark Mode Toggle */}
-            <button
-              onClick={toggleDarkMode}
-              className="bg-light-surface dark:bg-dark-surface hover:bg-light-border dark:hover:bg-dark-border-subtle rounded-lg p-2 transition-colors"
-              aria-label="Toggle dark mode"
-            >
-              {isDarkMode ? (
-                <Sun size={20} weight="bold" className="text-fly-orange" />
-              ) : (
-                <Moon size={20} weight="bold" className="text-stream-blue" />
-              )}
-            </button>
-
             {/* Mobile Menu Toggle */}
             <button
               onClick={toggleMenu}
