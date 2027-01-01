@@ -1,4 +1,5 @@
 import Link from 'next/link'
+import { CurrentYear } from '@/components/current-year'
 
 export function Footer() {
   return (
@@ -72,7 +73,7 @@ export function Footer() {
 
         <div className="border-card-border border-t pt-8 text-center">
           <p className="text-muted-foreground text-sm">
-            &copy; {new Date().getFullYear()} LHFP Consulting. Built with
+            &copy; <CurrentYear /> LHFP Consulting. Built with
             patience and precision.
           </p>
         </div>
