@@ -17,9 +17,7 @@ export function Footer() {
           </div>
 
           <div>
-            <h4 className="text-primary mb-4 font-semibold">
-              Quick Links
-            </h4>
+            <h4 className="text-primary mb-4 font-semibold">Quick Links</h4>
             <ul className="space-y-2">
               <li>
                 <Link
@@ -57,9 +55,7 @@ export function Footer() {
           </div>
 
           <div>
-            <h4 className="text-primary mb-4 font-semibold">
-              Contact
-            </h4>
+            <h4 className="text-primary mb-4 font-semibold">Contact</h4>
             <p className="text-secondary">
               <a
                 href="mailto:joey@lhfp.help"
@@ -73,8 +69,8 @@ export function Footer() {
 
         <div className="border-card-border border-t pt-8 text-center">
           <p className="text-muted-foreground text-sm">
-            &copy; <CurrentYear /> LHFP Consulting. Built with
-            patience and precision.
+            &copy; <CurrentYear builtYear={new Date().getFullYear()} /> LHFP
+            Consulting. Built with patience and precision.
           </p>
         </div>
       </div>
